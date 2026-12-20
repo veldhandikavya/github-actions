@@ -3,11 +3,14 @@ on: push
 jobs:
   build:
     runs-on: ubuntu-22.04
+    steps:
+      - name: Build executes first
+        run: echo "This is the first stage of pipeline"
   test:
     needs: build
     runs-on: ubuntu-22.04
     steps:
-      - name: Demo pipeline
+      - name: test executed after build
         run: echo "This is the demo pipeline"
   deploy:
     needs: test
