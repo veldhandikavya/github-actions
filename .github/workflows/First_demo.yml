@@ -1,9 +1,19 @@
 name: First Demo
 on: push
 jobs:
+  build:
+    runs-on: ubuntu-22.04
   test:
+    needs: build
     runs-on: ubuntu-22.04
     steps:
       - name: Demo pipeline
         run: echo "This is the demo pipeline"
+  deploy:
+    needs: test
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Deployment complete
+        run: echo "This demo pipeline deployment complete"
+  
   
